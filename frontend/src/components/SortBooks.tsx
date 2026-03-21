@@ -1,4 +1,4 @@
-import type { Book } from "./types/Book";
+import type { Book } from "../types/Book";
 
 type SortBooksProps = {
   sortBy: keyof Book;

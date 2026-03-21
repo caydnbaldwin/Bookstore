@@ -3,30 +3,32 @@ using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-
+// Register API controllers and OpenAPI metadata.
 builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
+// Configure EF Core to use the SQLite connection string from config.
 builder.Services.AddDbContext<BookDbContext>(options => options.UseSqlite(builder.Configuration.GetConnectionString("BookConnection")));
 
+// Enable CORS for requests from the frontend app.
 builder.Services.AddCors();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// Expose OpenAPI endpoints only in development.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
 
+// Allow the Vite frontend origin during local development.
 app.UseCors(req => req.WithOrigins("http://localhost:3000"));
 
 app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
+// Map attribute-routed API controllers.
 app.MapControllers();
 
 app.Run();

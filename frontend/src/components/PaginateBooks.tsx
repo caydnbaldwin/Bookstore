@@ -13,17 +13,19 @@ function PaginateBooks({
   onPageChange,
   onPageSizeChange,
 }: PaginateBooksProps) {
+  const safeTotalPages = Math.max(totalPages, 1);
+
   return (
     <>
       {/* Page navigation controls. */}
       <div>
         <button
-          onClick={() => onPageChange(pageNum - 1)}
-          disabled={pageNum === 1}
+          onClick={() => onPageChange(Math.max(1, pageNum - 1))}
+          disabled={pageNum <= 1}
         >
           Previous
         </button>
-        {[...Array(totalPages)].map((_, index) => (
+        {[...Array(safeTotalPages)].map((_, index) => (
           <button
             key={index + 1}
             onClick={() => onPageChange(index + 1)}
@@ -33,8 +35,8 @@ function PaginateBooks({
           </button>
         ))}
         <button
-          disabled={pageNum === totalPages}
-          onClick={() => onPageChange(pageNum + 1)}
+          disabled={pageNum >= safeTotalPages}
+          onClick={() => onPageChange(Math.min(safeTotalPages, pageNum + 1))}
         >
           Next
         </button>

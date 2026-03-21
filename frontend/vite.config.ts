@@ -5,6 +5,7 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   server: {
+    // Keep frontend dev server aligned with backend CORS origin.
     port: 3000
   }
 })
