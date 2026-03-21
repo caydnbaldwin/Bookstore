@@ -12,11 +12,17 @@ namespace Bookstore.API.Controllers
         public BookController(BookDbContext temp) => _BookContext = temp;
 
         [HttpGet("AllBooks")]
-        // Returns a paged, sorted list of books.
-        public IActionResult GetBooks(int pageNum = 1, int pageSize = 5, string sortBy = "title", string sortDir = "asc")
+        // Return a paged list of books with optional filtering and sorting.
+        public IActionResult GetBooks(int pageNum = 1, int pageSize = 5, string sortBy = "title", string sortDir = "asc", [FromQuery] List<string>? bookCategory = null)
         {
             // Build the base query for sorting and paging.
             var query = _BookContext.Books.AsQueryable();
+
+            // Apply category filters when one or more categories are selected.
+            if (bookCategory != null && bookCategory.Any())
+            {
+                query = query.Where(book => bookCategory.Contains(book.Category));
+            }
 
             // Apply sorting based on the requested field and direction.
             if (sortBy.Equals("title", StringComparison.OrdinalIgnoreCase))
@@ -61,6 +67,18 @@ namespace Bookstore.API.Controllers
             };
 
             return Ok(bookListData);
+        }
+
+        [HttpGet("GetBookCategories")]
+        // Return all distinct book categories for filter options.
+        public IActionResult GetBookCategories()
+        {
+            var bookCategories = _BookContext.Books
+                .Select(book => book.Category)
+                .Distinct()
+                .ToList();
+
+            return Ok(bookCategories);
         }
     }
 }
