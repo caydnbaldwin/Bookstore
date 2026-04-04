@@ -17,7 +17,6 @@ function PaginateBooks({
 
   return (
     <>
-      {/* Page navigation controls. */}
       <div>
         <button
           onClick={() => onPageChange(Math.max(1, pageNum - 1))}
@@ -41,7 +40,6 @@ function PaginateBooks({
           Next
         </button>
       </div>
-      {/* Page size selector. */}
       <label>
         Results per page:
         <select

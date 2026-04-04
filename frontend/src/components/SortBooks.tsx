@@ -15,7 +15,6 @@ function SortBooks({
 }: SortBooksProps) {
   return (
     <div className="sort-controls">
-      {/* Sort field selector. */}
       <label>
         Sort by:
         <select
@@ -30,7 +29,6 @@ function SortBooks({
           <option value="bookID">Book ID</option>
         </select>
       </label>
-      {/* Sort direction toggle. */}
       <button type="button" onClick={onSortDirToggle}>
         {sortDir === "asc" ? "Asc" : "Desc"}
       </button>

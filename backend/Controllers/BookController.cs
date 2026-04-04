@@ -58,7 +58,7 @@ namespace Bookstore.API.Controllers
                 .Skip((pageNum - 1) * pageSize)
                 .Take(pageSize)
                 .ToList();
-            
+
             // Shape the API response payload.
             var bookListData = new
             {
@@ -79,6 +79,51 @@ namespace Bookstore.API.Controllers
                 .ToList();
 
             return Ok(bookCategories);
+        }
+
+        [HttpPost("AddBook")]
+        public IActionResult AddProject([FromBody] Book newBook)
+        {
+            _BookContext.Books.Add(newBook);
+            _BookContext.SaveChanges();
+            return Ok(newBook);
+        }
+
+        [HttpPut("UpdateBook/{bookId}")]
+        public IActionResult UpdateBook(int bookId, [FromBody] Book updatedBook)
+        {
+            var existingBook = _BookContext.Books.Find(bookId);
+
+            existingBook.BookID = updatedBook.BookID;
+            existingBook.Title = updatedBook.Title;
+            existingBook.Author = updatedBook.Author;
+            existingBook.Publisher = updatedBook.Publisher;
+            existingBook.ISBN = updatedBook.ISBN;
+            existingBook.Classification = updatedBook.Classification;
+            existingBook.Category = updatedBook.Category;
+            existingBook.PageCount = updatedBook.PageCount;
+            existingBook.Price = updatedBook.Price;
+
+            _BookContext.Books.Update(existingBook);
+            _BookContext.SaveChanges();
+
+            return Ok(existingBook);
+        }
+
+        [HttpDelete("DeleteBook/{bookId}")]
+        public IActionResult DeleteBook(int bookId)
+        {
+            var book = _BookContext.Books.Find(bookId);
+
+            if (book is null)
+            {
+                return NotFound(new {message = "Book not found"});
+            }
+
+            _BookContext.Books.Remove(book);
+            _BookContext.SaveChanges();
+
+            return NoContent();
         }
     }
 }

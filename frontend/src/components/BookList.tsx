@@ -1,52 +1,34 @@
-import { useEffect, useState } from "react";
 import type { Book } from "../types/Book";
 import { useLocation, useNavigate } from "react-router-dom";
 
 type BookListProps = {
-  sortBy: keyof Book;
-  sortDir: "asc" | "desc";
-  pageNum: number;
-  pageSize: number;
-  onTotalpagesChange: (total: number) => void;
-  selectedCategories: string[];
+  books: Book[];
+  loading: boolean;
+  error: string | null;
 };
 
 function BookList({
-  sortBy, 
-  sortDir,
-  pageNum,
-  pageSize,
-  onTotalpagesChange,
-  selectedCategories
+  books,
+  loading,
+  error,
 }: BookListProps) {
-  // Local state for books, paging, and sorting.
-  const [books, setBooks] = useState<Book[]>([]);
   const navigate = useNavigate();
   const location = useLocation();
-  
 
-  // Fetch a page of books whenever paging or sorting changes.
-  useEffect(() => {
-    const fetchBooks = async () => {
-      // Build repeated category query params expected by the backend API.
-      const categoryParams = selectedCategories
-        .map((category) => `bookCategory=${encodeURIComponent(category)}`)
-        .join("&");
+  if (loading) {
+    return <p>Loading books...</p>;
+  }
 
-      const response = await fetch(
-        `https://localhost:5000/Book/AllBooks?pageNum=${pageNum}&pageSize=${pageSize}&sortBy=${sortBy}&sortDir=${sortDir}${selectedCategories.length ? `&${categoryParams}` : ""}`
-      );
-      const data = await response.json();
-      setBooks(data.books);
-      onTotalpagesChange(Math.ceil(data.totalNumBooks / pageSize));
-    };
+  if (error) {
+    return <p className="text-danger">Error: {error}</p>;
+  }
 
-    fetchBooks();
-  }, [pageSize, pageNum, sortBy, sortDir, onTotalpagesChange, selectedCategories]);
+  if (books.length === 0) {
+    return <p>No books matched your current filters.</p>;
+  }
 
   return (
-    <>
-      {/* Render each returned book as a card with add-to-cart navigation. */}
+    <div className="d-grid gap-3">
       {books.map((book) => (
         <div id="bookCard" className="card" key={book.bookID}>
           <h3 className="card-title">{book.title}</h3>
@@ -99,7 +81,7 @@ function BookList({
           </div>
         </div>
       ))}
-    </>
+    </div>
   )
 }
 
