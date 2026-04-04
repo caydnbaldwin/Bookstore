@@ -1,7 +1,7 @@
 import type { Book } from "../types/Book";
 
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ?? "https://localhost:5000";
+  "https://bookstore-baldwin-backend-d8e5g2b9dkd9ajaz.eastus-01.azurewebsites.net/";
 
 export type BooksResponse = {
   books: Book[];
