@@ -1,0 +1,1 @@
+const API_URL = 'https://waterproject-hilton-backend-cbaggtgmadarfrav.eastus-01.azurewebsites.net/'

@@ -1,0 +1,4 @@
+{
+  "appService.defaultWebAppToDeploy": "/subscriptions/9a1124ad-aacd-4e00-8836-5b5bdd39b8c5/resourceGroups/appsvc_windows_eastus/providers/Microsoft.Web/sites/WaterProject-Hilton-Backend",
+  "appService.deploySubpath": "backend\\publish"
+}
