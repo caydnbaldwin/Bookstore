@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { fetchBookCategories } from '../api/BooksAPI';
 import "./CategoryFilter.css";
 
 function CategoryFilter({
@@ -14,13 +15,10 @@ function CategoryFilter({
   useEffect(() => {
     const fetchCategories = async () => {
       try {
-        const response = await fetch(
-          'https://localhost:5000/Book/GetBookCategories'
-        );
-        const data = await response.json();
+        const data = await fetchBookCategories();
         setCategories(data);
       } catch (error) {
-        console.log('Error fetching categories', error);
+        console.error('Error fetching categories', error);
       }
     };
 

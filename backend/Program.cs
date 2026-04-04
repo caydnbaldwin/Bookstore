@@ -11,7 +11,16 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<BookDbContext>(options => options.UseSqlite(builder.Configuration.GetConnectionString("BookConnection")));
 
 // Enable CORS for requests from the frontend app.
-builder.Services.AddCors();
+builder.Services.AddCors(options =>
+    options.AddPolicy("AllowBookstoreFrontend",
+    policy =>
+    {
+        policy.AllowAnyOrigin()
+            .AllowAnyMethod()
+            .AllowAnyHeader();
+    }
+    )
+);
 
 var app = builder.Build();
 
@@ -22,7 +31,7 @@ if (app.Environment.IsDevelopment())
 }
 
 // Allow the Vite frontend origin during local development.
-app.UseCors(req => req.WithOrigins("http://localhost:3000"));
+app.UseCors("AllowBookstoreFrontend");
 
 app.UseHttpsRedirection();
 
